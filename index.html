@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meme Board - Tech Edition</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Username Modal -->
+    <div id="usernameModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i class="fas fa-user-astronaut"></i>
+                <h2>Enter the Matrix</h2>
+            </div>
+            <p>Choose your identity to access the meme board</p>
+            <input type="text" id="usernameInput" placeholder="Enter username..." maxlength="20">
+            <div id="usernameError" class="error-message"></div>
+            <button id="enterBtn" class="btn-primary">
+                <i class="fas fa-rocket"></i> Launch
+            </button>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="app" style="display: none;">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <i class="fas fa-fire"></i>
+                        <h1>MEME<span class="highlight">BOARD</span></h1>
+                    </div>
+                    <div class="header-actions">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchInput" placeholder="Search memes...">
+                        </div>
+                        <button id="themeToggle" class="icon-btn" title="Toggle Theme">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                        <div class="user-info">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="currentUsername"></span>
+                            <button id="logoutBtn" class="btn-logout">
+                                <i class="fas fa-sign-out-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="container">
+                <!-- Meme of the Day -->
+                <section class="meme-of-day">
+                    <div class="section-header">
+                        <h2><i class="fas fa-crown"></i> Meme of the Day</h2>
+                        <span class="date" id="currentDate"></span>
+                    </div>
+                    <div id="dailyMeme" class="daily-meme-content">
+                        <div class="daily-meme-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <p class="daily-quote" id="dailyQuote"></p>
+                    </div>
+                </section>
+
+                <!-- Post Meme Section -->
+                <section class="post-section">
+                    <div class="post-card">
+                        <h3><i class="fas fa-plus-circle"></i> Post a Meme</h3>
+                        <div id="postError" class="error-message"></div>
+                        <input type="text" id="memeTitle" placeholder="Meme title..." maxlength="100">
+                        
+                        <!-- Meme Type Tabs -->
+                        <div class="meme-type-tabs">
+                            <button class="tab-btn active" data-type="url">
+                                <i class="fas fa-link"></i> URL
+                            </button>
+                            <button class="tab-btn" data-type="upload">
+                                <i class="fas fa-upload"></i> Upload
+                            </button>
+                            <button class="tab-btn" data-type="text">
+                                <i class="fas fa-font"></i> Text
+                            </button>
+                        </div>
+
+                        <!-- URL Input -->
+                        <div id="urlInput" class="input-section active">
+                            <input type="url" id="memeUrl" placeholder="Image URL...">
+                        </div>
+
+                        <!-- Upload Input -->
+                        <div id="uploadInput" class="input-section">
+                            <label for="memeFile" class="file-upload-label">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <span>Click to upload image</span>
+                                <input type="file" id="memeFile" accept="image/*" style="display: none;">
+                            </label>
+                            <div id="filePreview" class="file-preview"></div>
+                        </div>
+
+                        <!-- Text Input -->
+                        <div id="textInput" class="input-section">
+                            <textarea id="memeText" placeholder="Type your meme text here..." maxlength="500" rows="4"></textarea>
+                        </div>
+
+                        <div class="post-actions">
+                            <button id="postMemeBtn" class="btn-primary">
+                                <i class="fas fa-paper-plane"></i> Post
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Memes Feed -->
+                <section class="memes-feed">
+                    <div class="feed-header">
+                        <h2><i class="fas fa-images"></i> Community Memes</h2>
+                        <div id="memeCount" class="meme-count"></div>
+                    </div>
+                    <div id="searchNoResults" class="no-results" style="display: none;">
+                        <i class="fas fa-sad-tear"></i>
+                        <p>No memes found 😢</p>
+                        <span class="no-results-hint">Try a different search term</span>
+                    </div>
+                    <div id="memesFeed" class="memes-grid"></div>
+                    <div id="noMemes" class="no-memes" style="display: none;">
+                        <i class="fas fa-images"></i>
+                        <p>No memes yet</p>
+                        <span class="no-memes-hint">Be the first to post a meme! 🚀</span>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Activity Indicator -->
+    <div id="activityIndicator" class="activity-indicator">
+        <i class="fas fa-clock"></i>
+        <span id="activityTime">Active</span>
+    </div>
+
+    <!-- Logout Confirmation Modal -->
+    <div id="logoutModal" class="modal" style="display: none;">
+        <div class="modal-content logout-modal">
+            <div class="modal-header">
+                <i class="fas fa-sign-out-alt"></i>
+                <h2>Logout Confirmation</h2>
+            </div>
+            <p>You have been logged out due to inactivity.</p>
+            <p class="inactivity-message">Come back soon! 👋</p>
+            <button id="logoutOkBtn" class="btn-primary">
+                <i class="fas fa-check"></i> OK
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
